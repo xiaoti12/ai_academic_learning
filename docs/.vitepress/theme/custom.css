@@ -1,0 +1,414 @@
+/* ==========================================================
+   AI 科研实战手册 · 主题样式
+   1. 主题色  2. 中文排版  3. 截图  4. 任务卡  5. 提示词盒
+   6. 流程图  7. 模拟窗口  8. 标签  9. 表格  10. 首页
+   ========================================================== */
+
+/* ---------- 1. 主题色 ---------- */
+:root {
+  --vp-c-brand-1: #0f766e;
+  --vp-c-brand-2: #0d9488;
+  --vp-c-brand-3: #14b8a6;
+  --vp-c-brand-soft: rgba(13, 148, 136, 0.14);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #0f766e 15%, #14b8a6 60%, #6366f1);
+}
+
+.dark {
+  --vp-c-brand-1: #5eead4;
+  --vp-c-brand-2: #2dd4bf;
+  --vp-c-brand-3: #14b8a6;
+  --vp-c-brand-soft: rgba(45, 212, 191, 0.16);
+}
+
+/* ---------- 2. 中文排版 ---------- */
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.8;
+}
+
+.vp-doc h2 {
+  margin-top: 46px;
+  padding-top: 18px;
+}
+
+.vp-doc h3 {
+  margin-top: 30px;
+}
+
+.vp-doc strong {
+  font-weight: 600;
+}
+
+/* ---------- 3. 截图 ---------- */
+.shot {
+  margin: 20px 0 24px;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.shot figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+.shot-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 20px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.shot-icon {
+  font-size: 18px;
+  color: var(--vp-c-text-3);
+}
+
+.shot-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.shot-note {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- 4. 动手任务卡 ---------- */
+.task {
+  margin: 26px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task:hover {
+  border-color: var(--vp-c-brand-2);
+}
+
+.task.is-open {
+  border-color: var(--vp-c-brand-2);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.task-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.task-badge {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.dark .task-badge {
+  color: #04201d;
+}
+
+.task-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
+}
+
+.task-meta {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.task-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-default-soft);
+}
+
+.task-toggle {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.task-body {
+  padding: 2px 18px 18px;
+  font-size: 14.5px;
+}
+
+.task-goal {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+
+.task-check {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+  border-left: 3px solid var(--vp-c-brand-2);
+}
+
+.task-check-title {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+.task-check ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--vp-c-text-2);
+}
+
+/* ---------- 5. 提示词盒 ---------- */
+.prompt {
+  margin: 18px 0 22px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0c1f1e;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+}
+
+.prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prompt-title {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #7dd3c8;
+}
+
+.prompt-copy {
+  flex: none;
+  padding: 3px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  background: rgba(20, 184, 166, 0.18);
+  color: #99f6e4;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.prompt-copy:hover {
+  background: rgba(20, 184, 166, 0.34);
+}
+
+.prompt-body div[class*='language-'] {
+  margin: 0;
+  border-radius: 0;
+  background: transparent !important;
+}
+
+.prompt-body pre {
+  margin: 0;
+  padding: 14px 16px;
+  background: transparent !important;
+  overflow-x: auto;
+}
+
+/* 覆盖 VitePress 的 .vp-doc [class*='language-'] pre { white-space: pre } */
+.vp-doc .prompt-body div[class*='language-'] pre,
+.vp-doc .prompt-body div[class*='language-'] code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.prompt-body code {
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #d9f5f0;
+  background: transparent;
+}
+
+.prompt-body .copy,
+.prompt-body .lang {
+  display: none;
+}
+
+/* ---------- 6. 流程图 ---------- */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.flow-node {
+  flex: 1 1 150px;
+  min-width: 140px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.flow-node strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13.5px;
+  color: var(--vp-c-brand-1);
+}
+
+.flow-node span {
+  color: var(--vp-c-text-2);
+}
+
+.flow-arrow {
+  align-self: center;
+  color: var(--vp-c-text-3);
+  font-size: 16px;
+}
+
+/* ---------- 7. 模拟窗口 ---------- */
+.mock-window {
+  margin: 18px 0 22px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mock-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  font-size: 12.5px;
+  color: var(--vp-c-text-2);
+}
+
+.mock-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--vp-c-divider);
+}
+
+.mock-panes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.mock-pane {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.mock-pane h5 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+}
+
+.mock-pane p {
+  margin: 0;
+  color: var(--vp-c-text-2);
+}
+
+@media (max-width: 640px) {
+  .mock-panes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 8. 标签 ---------- */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 18px;
+}
+
+.tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* ---------- 9. 表格 ---------- */
+.vp-doc table {
+  font-size: 13.5px;
+}
+
+/* ---------- 10. 首页 ---------- */
+.VPHero .name {
+  letter-spacing: -0.01em;
+}
+
+.VPFeature {
+  border-radius: 14px !important;
+}
+
+/* ---------- 11. 练习数据下载按钮 ---------- */
+.vp-doc a.dl {
+  display: inline-block;
+  margin: 6px 0 14px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-brand-2);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.vp-doc a.dl:hover {
+  background: rgba(13, 148, 136, 0.24);
+}

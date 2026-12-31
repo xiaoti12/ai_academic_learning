@@ -1,0 +1,14 @@
+{
+  "name": "ai-academic-learning",
+  "private": true,
+  "type": "module",
+  "description": "给理论计算方向博士生的 AI 工具实战教程（ChatGPT / WorkBuddy / NotebookLM）",
+  "scripts": {
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}
